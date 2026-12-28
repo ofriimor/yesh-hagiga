@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:10:38.127Z",
+  "updatedAt": "2026-12-28T11:23:42.951Z",
   "events": [
     {
       "id": "verified-44",
@@ -1315,7 +1315,13 @@
   ],
   "checks": [
     {
-      "source": "Eventim",
+      "source": "Muzi",
+      "status": "error",
+      "reason": "HTTP 403",
+      "count": 0
+    },
+    {
+      "source": "הצוללת הצהובה",
       "status": "blocked",
       "reason": "robots unavailable"
     },
@@ -1325,12 +1331,12 @@
       "reason": "robots unavailable"
     },
     {
-      "source": "זאפה",
-      "status": "blocked",
-      "reason": "robots unavailable"
+      "source": "Popco",
+      "status": "no-data",
+      "count": 0
     },
     {
-      "source": "Popco",
+      "source": "היכל התרבות",
       "status": "no-data",
       "count": 0
     },
@@ -1345,32 +1351,27 @@
       "count": 0
     },
     {
-      "source": "היכל התרבות",
-      "status": "no-data",
-      "count": 0
-    },
-    {
-      "source": "Ticketmaster",
+      "source": "עיריית רעננה",
       "status": "ok",
-      "count": 10
+      "count": 1
     },
     {
-      "source": "הצוללת הצהובה",
-      "status": "no-data",
-      "count": 0
+      "source": "זאפה",
+      "status": "blocked",
+      "reason": "robots unavailable"
+    },
+    {
+      "source": "Eventim",
+      "status": "blocked",
+      "reason": "robots unavailable"
     },
     {
       "source": "עיריית חיפה",
       "status": "ok",
-      "count": 3
+      "count": 1
     },
     {
-      "source": "Muzi",
-      "status": "ok",
-      "count": 21
-    },
-    {
-      "source": "עיריית רעננה",
+      "source": "Ticketmaster",
       "status": "ok",
       "count": 10
     }
