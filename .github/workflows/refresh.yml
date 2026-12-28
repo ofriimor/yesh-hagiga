@@ -19,12 +19,13 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run refresh
+      - run: node scripts/artist-images.mjs
       - name: Commit refreshed catalog
         id: commit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/events.json
+          git add public/events.json public/artist-images.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh public event listings"
           git push

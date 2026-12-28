@@ -1,29 +1,96 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="76" height="76" alt="Yesh Hagiga mark">
+
 # יש חגיגה! · Yesh Hagiga
 
-A Hebrew, RTL, responsive live-music and festival discovery catalog for Israel.
-No login, database, API key or paid dependency is needed.
+**Find your next live show, festival or outdoor party in Israel.**
 
-## Run locally
+[Live website](https://yesh-hagiga.vercel.app/) · [Refresh pipeline](https://github.com/ofriimor/yesh-hagiga/actions) · [Report an issue](https://github.com/ofriimor/yesh-hagiga/issues)
 
-```sh
-npm test
-npm run dev
+[![Refresh event listings](https://github.com/ofriimor/yesh-hagiga/actions/workflows/refresh.yml/badge.svg)](https://github.com/ofriimor/yesh-hagiga/actions/workflows/refresh.yml)
+
+Hebrew · RTL · Responsive · No sign-in · Daily updates
+
+</div>
+
+## Overview
+
+Yesh Hagiga is a non-commercial, independent discovery platform for live music in Israel. It puts Israeli artists, smaller regional shows, free and affordable events, local wine and beer festivals, and outdoor parties in a single searchable catalog. It links directly to the published event rather than selling tickets or collecting payments.
+
+| Discover | Personalize | Verify |
+|---|---|---|
+| Concerts, festivals, outdoor parties | Favorite artists, saved events, distance and price | Source attribution, last refresh, ticket links |
+| Regional and municipal listings | Search, region, time and budget filters | Unknown prices remain unknown |
+| Licensed artist portraits | Device-local preferences | Source outages shown explicitly |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Public event API] --> D[Normalize and validate]
+    B[Allowed public event listings] --> D
+    C[Verified reference events] --> D
+    D --> E[Classify and deduplicate]
+    E --> F[Event catalog JSON]
+    W[Wikimedia Commons] --> G[Licensed artist images]
+    F --> H[Vercel static site]
+    G --> H
+    I[GitHub Actions daily] --> A
+    I --> B
+    I --> W
 ```
 
-Open http://localhost:4173. For Vercel, import this Git repository as an **Other** framework project, using `vercel.json` and the `public` output directory.
+The browser reads an immutable JSON snapshot; the ingestion pipeline is independent of the frontend. No LLM, database, paid API key or user account is required.
 
-## Catalog & refresh
+### Data pipeline
 
-The initial catalog contains sourced upcoming events checked on 28 December 2026. Each event contains a source URL and last-check date. Missing price is `null`, free is exactly `0`. Ticket availability is not assumed; always check the source. Distance is an approximate Haversine distance between city coordinates (or an optional browser-local GPS position).
+| Integration | Method |
+|---|---|
+| [מה קורה?](https://www.makore.co.il/developers) | Documented read-only, non-commercial REST API, bounded pagination and throttling. |
+| Tickchak Live, Bonire and permitted venue/municipal listings | Public structured event data, respecting robots directives; only factual metadata. |
+| MesibaTube | Public calendar, strict exclusions for foreign and ordinary club events. |
+| Official festivals and organizers | Checked reference listings; the public catalog retains independently verified dates. |
+| Wikimedia Commons | Artist portraits with CC BY, CC BY-SA, CC0 or public-domain attribution. |
 
-`npm run refresh` checks configured public listings (Muzi, Barby, Zappa, Ticketmaster, municipal sites, cultural venues), discovers allowlisted detail links, extracts public structured Event JSON-LD and recognized factual page layouts, normalizes and deduplicates events, and preserves upcoming records if a source is unavailable. It respects robots directives, avoids redirects and rate-limit/denial retries, and never uses credentials or bypasses access controls. Source failure is reflected in the status panel; a date is not claimed as updated when no data changed. Site markup, permissions and source coverage can change; confirm the source's terms and permission before commercial/public-scale collection. Disabled or blocked providers are not circumvented. Add licensed APIs/feeds or additional approved public sources under `lib/sources.mjs`.
+**Muzi, Popit and PlusParty prohibit automated extraction in their terms.** They are not crawled automatically. Public event links can be included as individually checked references, and further integrations require an approved feed or permission.
 
-A daily GitHub Actions workflow refreshes the catalog, commits changed records, and triggers a production deployment using the project-scoped `VERCEL_DEPLOY_HOOK` stored as an encrypted repository Actions secret. No hook URL is stored in source code. GitHub schedule and source availability can affect the refresh; monitor the Actions and Vercel dashboards. No fabricated event or price is generated.
+The scheduler runs daily at 05:25 UTC. It validates, classifies and deduplicates records, drops expired entries, refreshes covered API records and publishes the resulting catalog. The deployment hook is stored exclusively as an encrypted GitHub Actions secret. The API client observes the published 30-request/minute limit and stops on access errors. Provider availability and coverage vary; the catalog is not exhaustive or real-time.
 
-## Preferences and accessibility
+## Local development
 
-Artist preferences and saved events stay in localStorage. GPS remains client-side and is opt-in; no analytics are included. The app uses the original Borot typeface from ofriimor/el-borot-hamayim. The concert image is an original AI-generated generic concert scene, not a photograph of a named artist. The app has basic keyboard accessibility, screen-reader labels, reduced-motion support and responsive CSS; formal conformance testing is still required.
+```bash
+npm test
+npm run dev
+npm run refresh
+node scripts/artist-images.mjs
+```
 
-## Tests
+Open `http://localhost:4173`. Requires Node.js 22+; no runtime dependencies.
 
-Catalog filters, date overlap, free-vs-unknown prices, distance, deduplication, robots rules and JSON-LD extraction are covered by Node's built-in test runner.
+To deploy, import the repository into Vercel using the Other framework preset and included `vercel.json`. Configure `VERCEL_DEPLOY_HOOK` as an Actions repository secret for the scheduled workflow. Never commit deployment credentials.
+
+## Repository layout
+
+```
+public/       RTL frontend, event data, image attribution
+lib/          source adapters, normalization, classification
+scripts/      daily refresh, licensed-image lookup, local server
+test/         deterministic unit tests
+.github/      CI refresh and deployment automation
+```
+
+## Data, accessibility and privacy
+
+- Ticket price, availability, event timing and venue are indicative. Follow the linked source and verify with the organizer.
+- Unknown prices are never represented as free. Unknown locations have no fabricated coordinates.
+- Distances are approximate straight-line distances. Location permission is optional; the precise GPS value never leaves the browser.
+- No account, tracking analytics or location history; local preferences can be cleared.
+- Keyboard navigation, semantic controls, labels, reduced-motion preference and mobile layouts are supported. Formal WCAG compliance has not been certified.
+- Source data contains only factual event metadata; descriptions and third-party promotional artwork are not reproduced. Portraits retain their specific author and license on the site. The generic concert hero is an original illustrative visual, not an identified artist.
+- For corrections, removed listings or rights requests, [open an issue](https://github.com/ofriimor/yesh-hagiga/issues) or contact the source provider.
+
+## Credits & license
+
+Built by **Ofri Mor**. Brand and UI are original to this project. The project uses the Borot font from the author's `el-borot-hamayim` project; digits use Montserrat (SIL OFL 1.1). Individual artist photographs are credited to their respective authors. Third-party data and assets retain their own rights. Public visibility of this repository does not grant a blanket license to redistribute third-party material.
+
