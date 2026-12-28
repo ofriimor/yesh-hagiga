@@ -18,7 +18,7 @@ The initial catalog contains sourced upcoming events checked on 28 December 2026
 
 `npm run refresh` checks configured public listings (Muzi, Barby, Zappa, Ticketmaster, municipal sites, cultural venues), discovers allowlisted detail links, extracts public structured Event JSON-LD and recognized factual page layouts, normalizes and deduplicates events, and preserves upcoming records if a source is unavailable. It respects robots directives, avoids redirects and rate-limit/denial retries, and never uses credentials or bypasses access controls. Source failure is reflected in the status panel; a date is not claimed as updated when no data changed. Site markup, permissions and source coverage can change; confirm the source's terms and permission before commercial/public-scale collection. Disabled or blocked providers are not circumvented. Add licensed APIs/feeds or additional approved public sources under `lib/sources.mjs`.
 
-A daily GitHub Actions workflow attempts to refresh the catalog and commit changes, which can trigger Vercel's Git integration. Vercel Hobby Git author rules and GitHub's scheduled workflow availability can affect automatic redeployments; monitor the Actions and Vercel dashboards. No fabricated event or price is generated.
+A daily GitHub Actions workflow refreshes the catalog, commits changed records, and triggers a production deployment using the project-scoped `VERCEL_DEPLOY_HOOK` stored as an encrypted repository Actions secret. No hook URL is stored in source code. GitHub schedule and source availability can affect the refresh; monitor the Actions and Vercel dashboards. No fabricated event or price is generated.
 
 ## Preferences and accessibility
 
