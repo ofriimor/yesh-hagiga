@@ -1,0 +1,1 @@
+{"name":"yesh-hagiga","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","dev":"node scripts/serve.mjs","refresh":"node scripts/refresh.mjs"},"engines":{"node":">=20"}}
