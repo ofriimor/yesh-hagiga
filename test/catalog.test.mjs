@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {getResults,distanceKm,CITIES,DEFAULT_ARTISTS,norm} from '../public/catalog.js';import {parsePage,robotsAllows,discover,mergeEvents} from '../lib/parser.mjs';import {readFile} from 'node:fs/promises';
-const data=JSON.parse(await readFile(new URL('../public/events.json',import.meta.url))).events;
+const data=JSON.parse(await readFile(new URL('../public/seed.json',import.meta.url))).events;
 const state=(over={})=>({tab:"all",query:"",quick:"any",filters:{region:"",radius:"",from:"",to:"",price:"",genre:"",festivalType:"",source:"",soldout:false,unknown:false},artists:DEFAULT_ARTISTS,saved:[],origin:CITIES["כפר יונה"],sort:"recommended",...over});
 const find=over=>getResults(data,state(over),"2026-12-28");
-test('catalog has verified sources and no fictional prices',()=>{assert(data.length>=40);for(const ev of data){assert(ev.url.startsWith("https://"));assert(/^2027-\d\d-\d\d$/.test(ev.date));assert(ev.price===null||ev.price>=0)}});
+test('catalog has verified sources and no fictional prices',()=>{assert(data.length>=47);for(const ev of data){assert(ev.url.startsWith("https://"));assert(/^2027-\d\d-\d\d$/.test(ev.date));assert(ev.price===null||ev.price>=0)}});
 test('free excludes unknown; cheap excludes unknown',()=>{assert(find({quick:"free"}).length>0);assert(find({quick:"free"}).every(e=>e.price===0));assert(find({quick:"cheap"}).every(e=>e.price!==null&&e.price<=100))});
 test('festival tab, favorites, soldout and matching',()=>{assert(find({tab:"festival"}).every(e=>e.type==="festival"));assert(find({tab:"festival"}).length>=4);assert(find({query:"ג'ימבו ג'יי"}).length>=3);assert(!find({}).some(e=>e.status==="soldout"));const id=data[0].id;assert(find({tab:"saved",saved:[id]})[0].id===id)});
 test('nearby radius and sort behave',()=>{assert(distanceKm(CITIES["כפר יונה"],CITIES["כפר יונה"])===0);const res=find({quick:"near",sort:"distance"});assert(res.length>0&&res.every(e=>e.distance<=40));assert(res.every((e,i)=>!i||res[i-1].distance<=e.distance))});
