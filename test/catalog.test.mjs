@@ -36,3 +36,19 @@ test('party calendar excludes foreign parties and conventional clubs',()=>{
  const html='<script type="application/ld+json">'+JSON.stringify([mk('מסיבה בטבע','טבע בצפון'),mk('מסיבה בהאומן 17','האומן 17'),mk('פסטיבל בטבע','Goa','India')])+'</script>';
  const found=parsePartyCalendar(html,{name:'party'},'https://example.com');assert.equal(found.length,1);assert.equal(found[0].price,100);assert.equal(found[0].type,'party');
 });
+
+test('artist boundaries and event image priority',async()=>{
+ const {containsArtist,displayPerformer,photoForEvent}=await import('../public/catalog.js');
+ assert.equal(containsArtist('מופע אקוסטי','אקו'),false);
+ assert.equal(containsArtist('דן פלד','פלד'),false);
+ assert.equal(containsArtist('רונה קינן-מופע','רונה קינן'),true);
+ assert.equal(containsArtist('דקלון','דקל'),false);
+ const pics={'רונה קינן':{subject:'רונה קינן',url:'https://upload.wikimedia.org/example.jpg'}};
+ const ev=displayPerformer({id:'1',type:'concert',origin:'automatic',artist:'דואו אקוסטי',title:'רונה קינן וערן ויץ'});
+ assert.equal(ev.artist,'רונה קינן');
+ assert.equal(photoForEvent(ev,pics).subject,'רונה קינן');
+ assert.equal(photoForEvent({...ev,artist:'מחווה לרונה קינן',title:'מופע מחווה'},pics),null);
+ const poster={url:'/event-posters/test.jpg',author:'Organizer',license:'Permission granted',source:'https://example.org/permission'};
+ assert.equal(photoForEvent({...ev,type:'party'},pics,{'1':poster}).kind,'event');
+ assert.equal(photoForEvent({...ev,type:'party',artist:'מסיבה',title:'מסיבה'},pics),null);
+});

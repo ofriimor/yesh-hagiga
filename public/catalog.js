@@ -5,7 +5,29 @@ Object.assign(CITIES,{"דן":[33.24,35.65,"צפון"],"קיבוץ דן":[33.24,3
 export const DEFAULT_ARTISTS = ["יושי","ניר כנען","לי בירן","נועם קלינשטיין","נועם קליינשטיין","מירי מסיקה","אריק ברמן","עטר מיינר","אטר מיינר","יהודה פוליקר","קרולינה","רותם שפאן","שלומי שבן","רותם שפי","ברי סחרוף","מארינה מקסימיליאן","קרן פלס","עלמה גוב","אלון עדר","גידי גוב","יוני רכטר","מתי כספי","יהודית רביץ","שלום חנוך","ג׳ימבו ג׳יי","אושר כהן","אגם בוחבוט","עדן בן זקן","אביתר בנאי","אהוד בנאי","מאיר בנאי","נועם בנאי","יובל בנאי","שלמה ארצי","מרסדס בנד","מוניקה סקס","היהודים","טונה","רביד פלוטניק","שי צברי","שי 360","מאור כהן","גיא מזיג","דודו טסה","אביב גפן","ריטה","עידן רייכל","ארקדי דוכין","רונה קינן","החברים של נטאשה","התקווה 6","איפה הילד","הדג נחש","נורית גלרון","אריאל זילבר","רמי פורטיס","שולי רנד","אסף אמדורסקי","שרית חדד","ילד.","דקל","DEKEL","PETTRA","פטרה","נינט טייב","נגה ארז","עומר אדם","ישי ריבו","חנן בן ארי","נתן גושן","עידן עמדי","רביד כחלני","יסמין מועלם","רון ביטון","פלד","שקל","שאזאמאט","שחר טבוך","הראל סקעת","עברי לידר","אברהם טל","אמיר דדון","ישי לוי","עידן חביב","רבקה זוהר","אסף אבידן","רמי קלינשטיין","דנה ברגר","אפרת גוש","מוש בן ארי","הג׳ירפות","ג׳ירפות","בית הבובות","כנסיית השכל","הבילויים","הדודאים","רוקפור","מופע הארנבות של ד״ר קספר","נעם רותם","תמיר בר","אקו","לולה מארש","ג׳יין בורדו","התקווה 6","אודיה","עדן חסון","אייל גולן","טדי נגוסה","סאבלימינל","אליאב זוהר","לירן דנינו","עדן מאירי","ליאם חכמון"];
 export const MAIN_GENRES = ["ישראלי","רוק","ים תיכוני","ראפ","פופ"];
 export const norm = s=>String(s||"").normalize("NFKC").replace(/[׳״'"`־\-–—]/g,"").replace(/\s+/g," ").trim().toLowerCase();
-export function matchesArtist(e,artists){const n=norm(e.artist+" "+e.title);return artists.some(a=>norm(a).length>1&&n.includes(norm(a)))}
+export const EXTRA_ARTISTS = ["דני רובס","מיכאל בן דוד","עילי בוטנר","דויד ברוזה","דוד ברוזה","שם טוב לוי","טריפונס","סגיב כהן","יגל יעקב","מרגי","קובי אפללו","ישי סוויסה","ארז לב ארי","איגי וקסמן","הילה רוח","חמי רודנר","דנה עדיני","דניאלה ספקטור","שי המבר","יעל דקלבאום","רד בנד","בועז שרעבי","עמיר בניון","גיל שוחט","ערן צור","יהודה קיסר","אלי לוזון","חנן יובל","דודו זכאי","דורית ראובני","התבלינים","שחר סאול","רון חיון","אסף אשתר","יובל מנדלסון","גון בן ארי","יונתן אבישי","נטע ברזילי","אריאל הורוביץ","חיים משה","ירמי קפלן","נועם בתן","נועה קירל","בניה ברבי","איתי לוי","אור עמרמי ברוקמן","דקלון","קורין אלאל","ריקי גל","חווה אלברשטיין","דוד ד'אור","משינה","משה פרץ","ליאור נרקיס","הדס קליינמן","נועם חורב","אריק דוידוב","אופק אדנק","רותם כהן","דודו אהרון","אברהם פריד","אהרון רזאל","אבי אבורומי","משי קלינשטיין","קרן אן","איתי פרל","תומר יוסף","הראל מויאל","אליעד נחום","דיקלה","עקיבא","שירי מימון","שלומי שבת","דני סנדרסון","אברהם טל","יובל דיין","ישי ריבו","יאיר ניצני","ריקי בן ארי","עידן חביב","מיקי גבריאלוב","אבי טולדנו","רמי קלינשטיין","שלומי שבן","דוד ברוזה","אבי בללי","אריאל זילבר","אפרים שמיר","אלון אולארצ׳יק","חיים ישראל","רינת בר","אילנית","ירדנה ארזי","ירון לונדון","אמיר דדון"];
+export const KNOWN_ARTISTS = [...new Set([...DEFAULT_ARTISTS,...EXTRA_ARTISTS])];
+const ambiguous = new Set(["אקו","פלד","שקל","דקל","פטרה","ילד","טונה","ריטה"]);
+export function containsArtist(text,artist){
+ const t=norm(String(text||"").replace(/[-–—־]/g," ")),a=norm(String(artist||"").replace(/[-–—־]/g," "));
+ if(a.length<2)return false;
+ const escaped=a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ const re=new RegExp("(?<![\\p{L}\\p{N}])"+escaped+"(?![\\p{L}\\p{N}])","iu");
+ const m=re.exec(t);if(!m)return false;
+ if(ambiguous.has(a)&&m.index>0&&!/[:|,+&/()!?.;]\s*$/.test(t.slice(0,m.index))&&!/\b(dj|live|feat)\s*$/i.test(t.slice(0,m.index))&&!/(?:עם|מארח(?:ת|ים)?|בהשתתפות)\s*$/.test(t.slice(0,m.index)))return false;
+ return true;
+}
+export function performerFor(title){const t=norm(title);if(/מחווה|לזכר|משירי|שירי (?!מימון)|סיפור חייו|הוקרה|הצדעה/.test(t))return title;return KNOWN_ARTISTS.filter(a=>containsArtist(title,a)).sort((a,b)=>t.indexOf(norm(a))-t.indexOf(norm(b))||b.length-a.length)[0]||title}
+export function matchesArtist(e,artists){return artists.some(a=>containsArtist(e.artist,a)||containsArtist(e.title,a))}
+export function displayPerformer(e){if(e.type!=="concert"||e.origin!=="automatic")return e;const full=e.title==="מופע חי"?e.artist:e.title;const artist=performerFor(full);return {...e,artist,title:full===artist?"מופע חי":full}}
+export function photoForEvent(ev,artistImages,eventImages={}){
+ const official=eventImages[ev.id];
+ if(official?.url&&official?.source&&official?.license&&official?.author)return {...official,kind:"event"};
+ if(/מחווה|לזכר|משירי|שירי (?!מימון)|סיפור חייו|הוקרה|הצדעה/.test(norm(ev.artist+" "+ev.title)))return null;
+ const direct=artistImages[norm(ev.artist)];if(direct)return {...direct,kind:"artist"};
+ const candidates=Object.entries(artistImages).filter(([a,p])=>containsArtist(ev.title,a)||containsArtist(ev.artist,a)).sort((a,b)=>b[0].length-a[0].length);
+ return candidates.length?{...candidates[0][1],kind:"artist"}:null;
+}
 export function distanceKm(a,b){if(!a||!b)return null;const r=Math.PI/180;const h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return Math.round(6371*2*Math.asin(Math.sqrt(Math.min(h,1))))}
 export function cityInfo(s){return CITIES[s]||Object.entries(CITIES).find(([k])=>norm(s).replaceAll("קרית","קריית")===norm(k).replaceAll("קרית","קריית"))?.[1]}
 export function todayISO(now=new Date()){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Jerusalem",year:"numeric",month:"2-digit",day:"2-digit"}).format(now)}
