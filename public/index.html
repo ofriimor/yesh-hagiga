@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#392056"><meta name="description" content="הופעות חיות, פסטיבלים ומסיבות בישראל. גלו את האמנים שלכם, אירועים בחינם והופעות קרובות לבית.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
 <title>יש חגיגה! — הופעות, פסטיבלים ומסיבות בישראל</title>
-<link rel="preload" href="/fonts/borot-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="module" src="/app.js"></script>
+<link rel="preload" href="./fonts/borot-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script type="module" src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#results">דלגו לתוצאות</a>
 <header class="topbar"><div class="wrap nav-wrap">
-<a class="brand" href="/" aria-label="יש חגיגה — דף הבית"><img class="brand-mark" src="/brand.svg" alt="" width="152" height="46"></a>
+<a class="brand" href="./" aria-label="יש חגיגה — דף הבית"><img class="brand-mark" src="./brand.svg" alt="" width="152" height="46"></a>
 <nav class="main-nav" aria-label="ניווט ראשי"><button type="button" data-tab="for-you" class="nav-link active" aria-pressed="true">בשבילך</button><button type="button" data-tab="all" class="nav-link" aria-pressed="false">הופעות</button><button type="button" data-tab="festival" class="nav-link" aria-pressed="false">פסטיבלים</button><button type="button" data-tab="party" class="nav-link" aria-pressed="false">מסיבות</button><button type="button" data-tab="saved" class="nav-link" aria-pressed="false">שמורים <span id="saved-count" class="nav-count"></span></button></nav>
 <button class="profile-button" id="artists-open" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.5c0 4-8.8 9.7-8.8 9.7S3.2 12.5 3.2 8.5a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span>האמנים שלי</span></button>
 </div></header>
 <main class="wrap">
 <section class="hero" aria-label="יש חגיגה">
- <div class="hero-brand"><h1><img src="/brand-cream.svg" alt="יש חגיגה!"></h1></div>
+ <div class="hero-brand"><h1><img src="./brand-cream.svg" alt="יש חגיגה!"></h1></div>
  <div class="hero-content"><h2>לצאת לשמוע מוזיקה.</h2><p>הופעות, פסטיבלים ומסיבות בכל הארץ.</p></div>
 </section>
 <section class="discovery" aria-label="חיפוש וסינון">
@@ -34,7 +35,7 @@
 </section>
 <section class="source-panel" aria-labelledby="source-title"><div><h3 id="source-title">מאיפה מגיעים האירועים?</h3><p id="source-summary">מחירי כרטיסים וזמינות משתנים. מומלץ לאמת מול מארגן האירוע לפני שיוצאים.</p><p id="updated" class="small-note"></p></div><button id="sources-open" type="button" class="outline-button">המקורות שלנו</button></section>
 </main>
-<footer class="footer wrap"><a class="brand footer-brand" href="/"><img class="brand-mark" src="/brand.svg" alt="יש חגיגה!" width="112" height="40"></a><p>כל הזכויות בתוכן המקורי שמורות לבעליהן · האתר מקשר למקורות בלבד.</p><button type="button" id="accessibility-open" class="plain-button">נגישות ופרטיות</button></footer>
+<footer class="footer wrap"><a class="brand footer-brand" href="./"><img class="brand-mark" src="./brand.svg" alt="יש חגיגה!" width="112" height="40"></a><p>כל הזכויות בתוכן המקורי שמורות לבעליהן · האתר מקשר למקורות בלבד.</p><button type="button" id="accessibility-open" class="plain-button">נגישות ופרטיות</button></footer>
 <dialog id="filter-dialog" aria-labelledby="filter-title"><div class="dialog-heading"><h2 id="filter-title">סינון הופעות</h2><button type="button" class="close-dialog" aria-label="סגירה">×</button></div><form id="filter-form">
 <div class="filter-grid"><label>אזור<select name="region"><option value="">כל הארץ</option><option>שרון</option><option>מרכז</option><option>צפון</option><option>ירושלים והסביבה</option><option>דרום</option><option>שפלה</option></select></label><label>מרחק מרבי<select name="radius"><option value="">כל מרחק</option><option value="20">20 ק״מ</option><option value="40">40 ק״מ</option><option value="60">60 ק״מ</option><option value="100">100 ק״מ</option><option value="150">150 ק״מ</option></select></label><label>מתאריך<input type="date" name="from"></label><label>עד תאריך<input type="date" name="to"></label><label>תקציב<select name="price"><option value="">ללא הגבלה</option><option value="0">חינם</option><option value="50">עד ₪50</option><option value="100">עד ₪100</option><option value="150">עד ₪150</option><option value="200">עד ₪200</option><option value="300">עד ₪300</option></select></label><label>סגנון<select name="genre"><option value="">כל הסגנונות</option><option>ישראלי</option><option>רוק</option><option>פופ</option><option>ים תיכוני</option><option>ראפ</option><option>פסטיבל</option><option>מסיבה</option><option>אחר</option></select></label><label>סוג פסטיבל<select name="festivalType"><option value="">כל הסוגים</option><option>חורף</option><option>יין ובירה</option><option>קיץ</option><option>תרבות</option><option>מוזיקה</option></select></label><label>מקור<select name="source" id="source-filter"><option value="">כל המקורות</option></select></label></div>
 <label class="checkline"><input type="checkbox" name="soldout"> לכלול גם הופעות שאזל בהן המלאי</label><label class="checkline"><input type="checkbox" name="unknown"> לכלול מחירים לא ידועים גם בסינון תקציב</label><p class="small-note">המרחקים מחושבים בקו אווירי לפי מרכזי הערים, לא לפי זמן הנסיעה.</p><div class="dialog-actions"><button type="reset" class="outline-button" id="clear-form">איפוס</button><button type="submit" class="solid-button">הצגת תוצאות</button></div></form></dialog>
