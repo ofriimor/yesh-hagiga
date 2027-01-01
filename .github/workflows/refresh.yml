@@ -12,6 +12,8 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 18
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,10 +32,11 @@ jobs:
           git commit -m "Refresh public event listings"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Trigger production deployment
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
-        run: |
-          test -n "$VERCEL_DEPLOY_HOOK"
-          curl --fail --silent --show-error --max-time 30 --request POST "$VERCEL_DEPLOY_HOOK" --output /dev/null
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
