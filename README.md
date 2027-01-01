@@ -6,7 +6,7 @@
 
 **Find your next live show, festival or outdoor party in Israel.**
 
-[Live website](https://yesh-hagiga.vercel.app/) · [Refresh pipeline](https://github.com/ofriimor/yesh-hagiga/actions) · [Report an issue](https://github.com/ofriimor/yesh-hagiga/issues)
+[Live website](https://ofriimor.github.io/yesh-hagiga/) · [Refresh pipeline](https://github.com/ofriimor/yesh-hagiga/actions) · [Report an issue](https://github.com/ofriimor/yesh-hagiga/issues)
 
 [![Refresh event listings](https://github.com/ofriimor/yesh-hagiga/actions/workflows/refresh.yml/badge.svg)](https://github.com/ofriimor/yesh-hagiga/actions/workflows/refresh.yml)
 
@@ -34,7 +34,7 @@ flowchart LR
     D --> E[Classify and deduplicate]
     E --> F[Event catalog JSON]
     W[Wikimedia Commons] --> G[Licensed artist images]
-    F --> H[Vercel static site]
+    F --> H[GitHub Pages static site]
     G --> H
     I[GitHub Actions daily] --> A
     I --> B
@@ -55,7 +55,7 @@ The browser reads an immutable JSON snapshot; the ingestion pipeline is independ
 
 **Muzi, Popit, PlusParty and MesibaTube restrict automated extraction in their terms.** They are not crawled automatically. Public event links can be included as individually checked references, and further integrations require an approved feed or permission.
 
-The scheduler runs daily at 05:25 UTC. It validates, classifies and deduplicates records, drops expired entries, refreshes covered API records and publishes the resulting catalog. The deployment hook is stored exclusively as an encrypted GitHub Actions secret. The API client observes the published 30-request/minute limit and stops on access errors. Provider availability and coverage vary; the catalog is not exhaustive or real-time.
+The scheduler runs daily at 05:25 UTC. It validates, classifies and deduplicates records, drops expired entries, refreshes covered API records and publishes the resulting catalog. The refresh workflow publishes changed snapshots directly with GitHub Pages; no deployment hook or hosting API key is needed. The API client observes the published 30-request/minute limit and stops on access errors. Provider availability and coverage vary; the catalog is not exhaustive or real-time.
 
 ## Images and design
 
@@ -80,7 +80,7 @@ node scripts/artist-images.mjs
 
 Open `http://localhost:4173`. Requires Node.js 22+; no runtime dependencies.
 
-To deploy, import the repository into Vercel using the Other framework preset and included `vercel.json`. Configure `VERCEL_DEPLOY_HOOK` as an Actions repository secret for the scheduled workflow. Never commit deployment credentials.
+To deploy, set the repository’s Pages source to GitHub Actions. The Pages workflow publishes only `public/`; the refresh workflow calls it when the catalog changes. The repository also supports Cloudflare Pages (no build command, output `public`) with the included `_headers` configuration. Never commit deployment credentials.
 
 ## Repository layout
 
